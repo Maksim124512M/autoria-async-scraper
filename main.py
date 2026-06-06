@@ -14,7 +14,7 @@ cars_list = []
 
 async def main():
     async with httpx.AsyncClient(headers=headers) as client:
-        for page_index in range(150):
+        for page_index in range(50):
             print(f'Парсинг сторінки {page_index}...')
             try:
                 response = await client.get(f'https://auto.ria.com/uk/search/?indexName=auto&page={page_index}')
@@ -38,12 +38,12 @@ async def main():
                     car_city = all_spans[3].get_text(strip=False) if len(all_spans) > 3 else 'Не вказано'
 
                     cars_list.append({
-                        'Назва авто': car_name,
-                        'Ціна авто': car_price,
-                        'Пробіг авто': car_mileage,
-                        'Тип КПП': car_type,
-                        'Тип палива': car_fuel,
-                        'Місто': car_city,
+                        'name': car_name,
+                        'price': car_price,
+                        'mileage': car_mileage,
+                        'type': car_type,
+                        'type_fuel': car_fuel,
+                        'city': car_city,
                     })
                 except Exception as e:
                     print(e)
